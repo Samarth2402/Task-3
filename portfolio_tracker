@@ -1,0 +1,45 @@
+# -----------------------------------------
+# Task 2: Stock Portfolio Tracker (Mini Project)
+# Goal: Calculate total investment value based on stock holdings
+# -----------------------------------------
+
+# Predefined stock prices (mock data)
+stock_prices = {
+    "AAPL": 180,
+    "TSLA": 2560,
+    "GOOGL": 2900,
+    "AMZN": 3400,
+    "INFY": 1500
+}
+
+# Dictionary to store user's shares
+portfolio = {}
+total_value = 0
+
+print("📊 Welcome to the Stock Portfolio Tracker!\n")
+print("Available Stocks:")
+for stock, price in stock_prices.items():
+    print(f"➡️ {stock} - ₹{price}")
+print("\n")
+
+# Get number of shares owned from user
+for stock, price in stock_prices.items():
+    try:
+        shares = int(input(f"Enter number of shares for {stock}: "))
+        if shares < 0:
+            print("❌ Number of shares can't be negative. Skipping...\n")
+            continue
+        portfolio[stock] = shares
+        stock_value = shares * price
+        total_value += stock_value
+        print(f"✅ {stock}: {shares} shares × ₹{price} = ₹{stock_value}\n")
+    except ValueError:
+        print("❌ Invalid input. Skipping this stock.\n")
+
+# Display Summary
+print("\n📈 Your Portfolio Summary:")
+for stock, shares in portfolio.items():
+    stock_value = shares * stock_prices[stock]
+    print(f"{stock}: {shares} shares × ₹{stock_prices[stock]} = ₹{stock_value}")
+
+print(f"\n💰 Total Portfolio Value: ₹{total_value}")
